@@ -1,0 +1,16 @@
+services:
+  - type: web
+    runtime: static
+    name: voice-takes
+    buildCommand: ""
+    staticPublishPath: .
+    headers:
+      - path: /sw.js
+        name: Cache-Control
+        value: no-cache
+      - path: /index.html
+        name: Cache-Control
+        value: no-cache
+      - path: /*
+        name: Permissions-Policy
+        value: microphone=(self)
